@@ -95,6 +95,13 @@ sont pas définies ici : elles doivent être validées et documentées avant tou
 connexion à des données réelles. Les stories utilisent uniquement des valeurs
 de démonstration ; une valeur ROI inconnue est distincte de `0`.
 
+Le widget « Genres représentés » reçoit le nombre de genres distincts déjà
+calculé ; il ne recompte pas les associations film-genre. Il distingue zéro
+donnée connue d'un nombre inconnu. Le widget « Genre dominant » reçoit le genre
+et son effectif déjà agrégés ; il ne recompte pas les films multigenres. Leurs
+stories présentent les exemples 19 genres et Drame (322 films), avec les états
+vides, de chargement et d'erreur correspondants.
+
 Pour documenter un futur widget, ajoutez un fichier
 `NomDuWidget.stories.tsx` près de son composant et exportez une story pour chaque
 état pertinent, par exemple chargement, données disponibles, aucun résultat et
