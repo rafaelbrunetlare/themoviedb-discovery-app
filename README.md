@@ -44,6 +44,40 @@ Les paramètres par défaut sont la langue `fr-FR`, la région `FR` et la premi�
 
 Le serveur Express écoute sur le port `3000`. Vite sert l'interface sur le port `5173` et transmet les requêtes `/api` au serveur Express.
 
+## Storybook
+
+Storybook permet de visualiser les composants de l'interface sans lancer l'API :
+
+```sh
+npm run storybook
+```
+
+Ouvrez [http://localhost:6006](http://localhost:6006). La story du tableau de
+bord présente son état sans widget ; le sélecteur de thème permet de vérifier
+les variantes claire et sombre.
+
+Le widget « Films en base » propose des stories pour le chargement, les films
+disponibles, une base vide et une erreur. Il est piloté par ses propriétés et
+utilise des nombres de démonstration ; le back-end actuel ne fournit pas encore
+de décompte de films stockés.
+
+Le widget « Durée moyenne » reçoit une moyenne déjà calculée à partir des
+durées valides, exprimée en minutes. Si aucune durée valide n'est disponible,
+utilisez l'état `empty` plutôt que de fournir `0`. Ses stories couvrent les
+états nominal (107 min), chargement, absence de données et erreur.
+
+Le widget « Note moyenne » reçoit une note calculée en amont sur le catalogue
+complet et précise si elle est simple ou pondérée. Il affiche la note avec deux
+décimales au format français sur 10. Utilisez l'état `empty` en l'absence de
+notes ; ses stories présentent les états nominal (6,78 / 10), chargement, sans
+notes et erreur.
+
+Pour documenter un futur widget, ajoutez un fichier
+`NomDuWidget.stories.tsx` près de son composant et exportez une story pour chaque
+état pertinent, par exemple chargement, données disponibles, aucun résultat et
+erreur. Utilisez des données de démonstration contrôlées afin que les stories
+restent reproductibles. Pour générer une version statique de Storybook, lancez
+`npm run build-storybook` ; les fichiers sont produits dans `storybook-static/`.
 ## Création de la base de données
 
 Après l'installation des dépendances, créez et initialisez la base SQLite avec le CLI du backend :
