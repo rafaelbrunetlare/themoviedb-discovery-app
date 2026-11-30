@@ -67,6 +67,21 @@ Pour documenter un futur widget, ajoutez un fichier
 erreur. Utilisez des données de démonstration contrôlées afin que les stories
 restent reproductibles. Pour générer une version statique de Storybook, lancez
 `npm run build-storybook` ; les fichiers sont produits dans `storybook-static/`.
+## Création de la base de données
+
+Après l'installation des dépendances, créez et initialisez la base SQLite avec le CLI du backend :
+
+```sh
+npx tsx src/back-end/backend-cli.ts create-database
+```
+
+Par défaut, le fichier `data/movies.sqlite` est créé avec le schéma nécessaire. Pour choisir un autre emplacement, utilisez l'option `--path` :
+
+```sh
+npx tsx src/back-end/backend-cli.ts create-database --path ./data/ma-base.sqlite
+```
+
+La commande initialise le schéma sans supprimer les données d'une base existante.
 
 ## API locale
 
