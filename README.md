@@ -102,6 +102,14 @@ et son effectif déjà agrégés ; il ne recompte pas les films multigenres. Leu
 stories présentent les exemples 19 genres et Drame (322 films), avec les états
 vides, de chargement et d'erreur correspondants.
 
+Les widgets « Meilleure note par genre » et « Meilleure note pondérée par
+genre » reçoivent le genre gagnant et sa moyenne déjà calculée. Le premier
+identifie explicitement une moyenne simple, le second une note pondérée ; aucun
+ne calcule ni ne pondère la note côté composant. La formule et les paramètres
+de pondération doivent être validés avant toute connexion aux données réelles.
+Les stories présentent Animation avec 7,41 / 10 et 7,68 / 10, ainsi que les
+états sans note, chargement et erreur.
+
 Pour documenter un futur widget, ajoutez un fichier
 `NomDuWidget.stories.tsx` près de son composant et exportez une story pour chaque
 état pertinent, par exemple chargement, données disponibles, aucun résultat et
