@@ -7,6 +7,7 @@ import './AverageDurationWidget.css';
 export type AverageDurationWidgetProps =
   | { status: 'loading' }
   | { status: 'empty' }
+  | { status: 'unavailable' }
   | { status: 'error' }
   | { status: 'success'; averageDuration: number };
 
@@ -31,6 +32,12 @@ export default function AverageDurationWidget(
       {props.status === 'empty' && (
         <p className="average-duration-widget__message" role="status">
           Aucune durée valide disponible.
+        </p>
+      )}
+
+      {props.status === 'unavailable' && (
+        <p className="average-duration-widget__message" role="status">
+          Les données de ce widget ne sont pas encore connectées.
         </p>
       )}
 

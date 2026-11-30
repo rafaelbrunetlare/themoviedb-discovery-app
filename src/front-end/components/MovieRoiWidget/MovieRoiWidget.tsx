@@ -8,7 +8,7 @@ import './MovieRoiWidget.css';
 export type MovieRoiWidgetProps =
   | {
       kind: 'most-profitable' | 'least-profitable';
-      status: 'loading' | 'empty' | 'error';
+      status: 'loading' | 'empty' | 'unavailable' | 'error';
     }
   | {
       kind: 'most-profitable' | 'least-profitable';
@@ -30,11 +30,11 @@ export default function MovieRoiWidget(props: MovieRoiWidgetProps) {
   return (
     <section
       className="movie-roi-widget"
-      aria-labelledby="movie-roi-widget-title"
+      aria-labelledby={`movie-roi-widget-title-${props.kind}`}
       aria-busy={props.status === 'loading'}
     >
       <p className="movie-roi-widget__eyebrow">Rentabilité du catalogue</p>
-      <h2 id="movie-roi-widget-title">{title}</h2>
+      <h2 id={`movie-roi-widget-title-${props.kind}`}>{title}</h2>
 
       {props.status === 'loading' && (
         <p className="movie-roi-widget__message" role="status">
@@ -45,6 +45,12 @@ export default function MovieRoiWidget(props: MovieRoiWidgetProps) {
       {props.status === 'empty' && (
         <p className="movie-roi-widget__message" role="status">
           Aucun film éligible au calcul du ROI.
+        </p>
+      )}
+
+      {props.status === 'unavailable' && (
+        <p className="movie-roi-widget__message" role="status">
+          Les données de ce widget ne sont pas encore connectées.
         </p>
       )}
 

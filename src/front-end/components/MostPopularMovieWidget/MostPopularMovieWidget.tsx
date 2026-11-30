@@ -7,6 +7,7 @@ import './MostPopularMovieWidget.css';
  */
 export type MostPopularMovieWidgetProps =
   | { status: 'loading' }
+  | { status: 'unavailable' }
   | { status: 'error' }
   | {
       status: 'success';
@@ -35,6 +36,12 @@ export default function MostPopularMovieWidget(
       {props.status === 'loading' && (
         <p className="most-popular-movie-widget__message" role="status">
           Chargement du film le plus populaire…
+        </p>
+      )}
+
+      {props.status === 'unavailable' && (
+        <p className="most-popular-movie-widget__message" role="status">
+          Les données de ce widget ne sont pas encore connectées.
         </p>
       )}
 

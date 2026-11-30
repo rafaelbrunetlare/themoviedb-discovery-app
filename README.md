@@ -53,8 +53,8 @@ npm run storybook
 ```
 
 Ouvrez [http://localhost:6006](http://localhost:6006). La story du tableau de
-bord présente son état sans widget ; le sélecteur de thème permet de vérifier
-les variantes claire et sombre.
+bord présente les 12 widgets intégrés dans leur état « données non connectées » ;
+le sélecteur de thème permet de vérifier les variantes claire et sombre.
 
 Le widget « Films en base » propose des stories pour le chargement, les films
 disponibles, une base vide et une erreur. Il est piloté par ses propriétés et
@@ -109,6 +109,11 @@ ne calcule ni ne pondère la note côté composant. La formule et les paramètre
 de pondération doivent être validés avant toute connexion aux données réelles.
 Les stories présentent Animation avec 7,41 / 10 et 7,68 / 10, ainsi que les
 états sans note, chargement et erreur.
+
+La page du tableau de bord intègre ces widgets dans une grille responsive.
+Les statistiques agrégées ne sont pas encore fournies par l'API ; chaque carte
+affiche donc explicitement que ses données restent à connecter, plutôt qu'une
+valeur fictive ou un état d'erreur.
 
 Pour documenter un futur widget, ajoutez un fichier
 `NomDuWidget.stories.tsx` près de son composant et exportez une story pour chaque

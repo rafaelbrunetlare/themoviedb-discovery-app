@@ -7,7 +7,7 @@ import './BestRatedGenreWidget.css';
 export type BestRatedGenreWidgetProps =
   | {
       kind: 'simple' | 'weighted';
-      status: 'loading' | 'empty' | 'error';
+      status: 'loading' | 'empty' | 'unavailable' | 'error';
     }
   | {
       kind: 'simple' | 'weighted';
@@ -23,11 +23,11 @@ export default function BestRatedGenreWidget(props: BestRatedGenreWidgetProps) {
   return (
     <section
       className="best-rated-genre-widget"
-      aria-labelledby="best-rated-genre-widget-title"
+      aria-labelledby={`best-rated-genre-widget-title-${props.kind}`}
       aria-busy={props.status === 'loading'}
     >
       <p className="best-rated-genre-widget__eyebrow">Classement par genre</p>
-      <h2 id="best-rated-genre-widget-title">{title}</h2>
+      <h2 id={`best-rated-genre-widget-title-${props.kind}`}>{title}</h2>
 
       {props.status === 'loading' && (
         <p className="best-rated-genre-widget__message" role="status">
@@ -38,6 +38,12 @@ export default function BestRatedGenreWidget(props: BestRatedGenreWidgetProps) {
       {props.status === 'empty' && (
         <p className="best-rated-genre-widget__message" role="status">
           Aucun genre avec des notes valides.
+        </p>
+      )}
+
+      {props.status === 'unavailable' && (
+        <p className="best-rated-genre-widget__message" role="status">
+          Les données de ce widget ne sont pas encore connectées.
         </p>
       )}
 

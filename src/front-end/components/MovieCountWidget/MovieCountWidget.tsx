@@ -2,6 +2,7 @@ import './MovieCountWidget.css';
 
 type MovieCountWidgetProps =
   | { status: 'loading' }
+  | { status: 'unavailable' }
   | { status: 'error' }
   | { status: 'success'; count: number };
 
@@ -24,6 +25,12 @@ export default function MovieCountWidget(props: MovieCountWidgetProps) {
       {props.status === 'error' && (
         <p className="movie-count-widget__message" role="alert">
           Le nombre de films est indisponible.
+        </p>
+      )}
+
+      {props.status === 'unavailable' && (
+        <p className="movie-count-widget__message" role="status">
+          Les données de ce widget ne sont pas encore connectées.
         </p>
       )}
 

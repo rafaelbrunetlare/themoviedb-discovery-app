@@ -7,6 +7,7 @@ import './AverageRatingWidget.css';
 export type AverageRatingWidgetProps =
   | { status: 'loading' }
   | { status: 'empty' }
+  | { status: 'unavailable' }
   | { status: 'error' }
   | {
       status: 'success';
@@ -33,6 +34,12 @@ export default function AverageRatingWidget(props: AverageRatingWidgetProps) {
       {props.status === 'empty' && (
         <p className="average-rating-widget__message" role="status">
           Aucune note disponible.
+        </p>
+      )}
+
+      {props.status === 'unavailable' && (
+        <p className="average-rating-widget__message" role="status">
+          Les données de ce widget ne sont pas encore connectées.
         </p>
       )}
 

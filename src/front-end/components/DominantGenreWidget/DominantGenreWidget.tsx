@@ -7,6 +7,7 @@ import './DominantGenreWidget.css';
 export type DominantGenreWidgetProps =
   | { status: 'loading' }
   | { status: 'empty' }
+  | { status: 'unavailable' }
   | { status: 'error' }
   | { status: 'success'; genreName: string; movieCount: number };
 
@@ -29,6 +30,12 @@ export default function DominantGenreWidget(props: DominantGenreWidgetProps) {
       {props.status === 'empty' && (
         <p className="dominant-genre-widget__message" role="status">
           Aucun genre connu.
+        </p>
+      )}
+
+      {props.status === 'unavailable' && (
+        <p className="dominant-genre-widget__message" role="status">
+          Les données de ce widget ne sont pas encore connectées.
         </p>
       )}
 

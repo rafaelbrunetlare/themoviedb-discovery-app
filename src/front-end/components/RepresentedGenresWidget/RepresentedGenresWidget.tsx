@@ -6,6 +6,7 @@ import './RepresentedGenresWidget.css';
  */
 export type RepresentedGenresWidgetProps =
   | { status: 'loading' }
+  | { status: 'unavailable' }
   | { status: 'error' }
   | { status: 'success'; genreCount: number | null };
 
@@ -26,6 +27,12 @@ export default function RepresentedGenresWidget(
       {props.status === 'loading' && (
         <p className="represented-genres-widget__message" role="status">
           Chargement des genres…
+        </p>
+      )}
+
+      {props.status === 'unavailable' && (
+        <p className="represented-genres-widget__message" role="status">
+          Les données de ce widget ne sont pas encore connectées.
         </p>
       )}
 

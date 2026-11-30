@@ -12,7 +12,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const SansWidgets: Story = {};
+export const DonneesEnAttente: Story = {};
 
 export const ThemeSombre: Story = {
   globals: {

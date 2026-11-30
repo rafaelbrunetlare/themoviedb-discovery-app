@@ -8,6 +8,7 @@ import './TopProductionCountryWidget.css';
 export type TopProductionCountryWidgetProps =
   | { status: 'loading' }
   | { status: 'empty' }
+  | { status: 'unavailable' }
   | { status: 'error' }
   | { status: 'success'; countryName: string; movieCount: number };
 
@@ -34,6 +35,12 @@ export default function TopProductionCountryWidget(
       {props.status === 'empty' && (
         <p className="top-production-country-widget__message" role="status">
           Aucun pays de production connu.
+        </p>
+      )}
+
+      {props.status === 'unavailable' && (
+        <p className="top-production-country-widget__message" role="status">
+          Les données de ce widget ne sont pas encore connectées.
         </p>
       )}
 

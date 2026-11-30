@@ -8,6 +8,7 @@ import MoviePoster from '../MoviePoster/MoviePoster';
 export type BestRatedMovieWidgetProps =
   | { status: 'loading' }
   | { status: 'empty' }
+  | { status: 'unavailable' }
   | { status: 'error' }
   | {
       status: 'success';
@@ -38,6 +39,12 @@ export default function BestRatedMovieWidget(props: BestRatedMovieWidgetProps) {
       {props.status === 'empty' && (
         <p className="best-rated-movie-widget__message" role="status">
           Aucun film noté disponible.
+        </p>
+      )}
+
+      {props.status === 'unavailable' && (
+        <p className="best-rated-movie-widget__message" role="status">
+          Les données de ce widget ne sont pas encore connectées.
         </p>
       )}
 
